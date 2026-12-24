@@ -1,17 +1,10 @@
 {{ if .IsTranslated }}
-<ul class="lang-list row-list button">
-    {{ $currentLang := .Lang }}
+<ul class="lang-list row-list">
     {{ range .AllTranslations }}
-        {{ if eq .Lang $currentLang }}
-            <li class="active">{{ .Lang }}</li>
+        {{ if eq .Lang $.Lang }}
+            <li aria-current="true">{{ .Lang }}</li>
         {{ else }}
-            <li>
-                <a  href="{{ .Permalink }}" 
-                    onclick="setLang('{{ .Lang }}')"
-                    >
-                    {{ .Lang }}
-                </a>
-            </li>
+            <li><a href="{{ .Permalink }}" hreflang="{{ .Lang }}" onclick="setLang('{{ .Lang }}')">{{ .Lang }}</a></li>
         {{ end }}
     {{ end }}
 </ul>

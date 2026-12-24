@@ -1,16 +1,7 @@
-{{/* Code from here https://gohugo.io/content-management/sections/ */}}
-
-<ul class="breadcrumbs row-list" aria-label="breadcrumbs">
-    {{ template "breadcrumbs-list" (dict "p1" . "p2" .) }}
+{{ with where .Ancestors.Reverse "IsHome" false }}
+<ul class="breadcrumbs row-list">
+    {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
 </ul>
-
-{{- define "breadcrumbs-list" -}}
-    {{- if .p1.Parent -}}
-        {{- template "breadcrumbs-list" (dict "p1" .p1.Parent "p2" .p2 )  -}}
-    {{- else if not .p1.IsHome -}}
-        {{- template "breadcrumbs-list" (dict "p1" .p1.Site.Home "p2" .p2 )  -}}
-    {{- end -}}
-    <li
-        ><a href="{{ .p1.Permalink }}"{{ if eq .p1 .p2 }} aria-current="page"{{ end }}>{{ .p1.Title }}</a
-    ></li>
-{{- end -}}
+{{ end }}

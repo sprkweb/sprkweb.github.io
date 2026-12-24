@@ -1,0 +1,19 @@
+{{- $base := "https://raw.githubusercontent.com/fontsource/font-files/29493df0bcd8724c4f566895fcd357dfb4b55044/fonts/google" -}}
+{{- $families := dict "merriweather" (slice "700-normal") "fira-sans" (slice "400-normal" "400-italic" "700-normal") -}}
+{{- range $family, $styles := $families -}}
+    {{- $files := dict "LICENSE" (printf "%s-LICENSE.txt" $family) -}}
+    {{- range $style := $styles -}}
+        {{- range $subset := slice "latin" "cyrillic" -}}
+            {{- $name := printf "%s-%s-%s.woff2" $family $subset $style -}}
+            {{- $files = merge $files (dict (printf "files/%s" $name) $name) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- range $source, $name := $files -}}
+        {{- $url := printf "%s/%s/%s" $base $family $source -}}
+        {{- with resources.GetRemote $url -}}
+            {{- (resources.Copy (printf "fonts/%s" $name) .).Publish -}}
+        {{- else -}}
+            {{- errorf "Missing font resource: %s" $url -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
