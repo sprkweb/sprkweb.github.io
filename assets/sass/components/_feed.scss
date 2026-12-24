@@ -16,10 +16,6 @@
     align-items: center;
     gap: 0.4em;
     font-style: normal;
-
-    .icon svg {
-        fill: currentColor;
-    }
 }
 
 .feed-item-title {
@@ -30,7 +26,7 @@
     a {
         display: inline-flex;
         align-items: center;
-        gap: 0.45em;
+        gap: 0.32em;
         text-decoration: none;
 
         &:hover .feed-item-name,
@@ -40,7 +36,7 @@
     }
 
     .icon {
-        font-size: 0.6em;
+        font-size: 0.7em;
     }
 }
 
