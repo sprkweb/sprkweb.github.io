@@ -1,6 +1,14 @@
+{{ partialCached "fonts.html" . }}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 
 {{ $options := (dict "outputStyle" "compressed" "enableSourceMap" true) }}
 {{ $style := resources.Get "sass/main.scss" | toCSS $options }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+
+{{ $subsets := slice "latin" }}
+{{ if eq .Lang "ru" }}{{ $subsets = slice "cyrillic" "latin" }}{{ end }}
+{{ range $subsets }}
+<link rel="preload" href="/fonts/fira-sans-{{ . }}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/merriweather-{{ . }}-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{ end }}
