@@ -2,7 +2,7 @@
 
 Personal Hugo Extended blog. Simplicity and minimalism: static HTML and CSS, no extra JS or imports. UI is simple and pleasant; the codebase stays small and straightforward.
 
-**Language.** Default is Russian; every page needs an English translation (`*.ru.md` + `*.en.md`). New UI strings go in both `i18n/ru.yaml` and `i18n/en.yaml`. RU URLs have no prefix; EN is `/en/...`.
+**Language.** Write pull request titles and descriptions in English. Default is Russian; every page needs an English translation (`*.ru.md` + `*.en.md`). New UI strings go in both `i18n/ru.yaml` and `i18n/en.yaml`. RU URLs have no prefix; EN is `/en/...`.
 
 **Architecture.** Homepage = short bio + chronological feed of posts and apps. Shared assets live in the bundle folder. The language switcher stays in the header. Home shows contacts there; other pages link home by name and show contacts in the footer. Styles: `assets/sass/`, light/dark via `prefers-color-scheme`, self-hosted WOFF2 in `/fonts/`. Do not use `hugo new` (the archetype is monolingual).
 
