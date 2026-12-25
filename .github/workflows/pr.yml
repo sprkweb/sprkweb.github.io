@@ -18,11 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.165.0'
-          extended: true
+      - name: Install Hugo and dependencies
+        run: make install
 
       - name: Check
         run: make check
@@ -36,11 +33,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.165.0'
-          extended: true
+      - name: Install Hugo and dependencies
+        run: make install
 
       - name: Check
         run: make check

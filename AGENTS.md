@@ -8,7 +8,9 @@ Personal Hugo Extended blog. Simplicity and minimalism: static HTML and CSS, no 
 
 `layouts/partials/fonts.html` fetches pinned Fontsource files and licenses through Hugo’s resource cache. The first build or preview needs network access. Keep binaries out of Git.
 
-**Test.** `make serve` → http://localhost:1313/. `make check` is the production build (`hugo --minify`, same as CI). After theme, layout, markup, or asset changes, `make lighthouse` (needs Chrome/Chromium; budgets in `lighthouserc.json`). Uses local Hugo Extended if installed (`make install`), otherwise Docker.
+**CI.** PR checks and Pages deployment both run `make install` and `make check` on Linux. Keep `HUGO_VERSION` in `Makefile` as the single pin. Hugo 0.170+ requires a separate Dart Sass installation for this site’s SCSS.
+
+**Test.** `make serve` → http://localhost:1313/. `make check` is the production build (`hugo --minify`). After theme, layout, markup, or asset changes, `make lighthouse` (needs Chrome/Chromium; budgets in `lighthouserc.json`). Uses local Hugo Extended if installed (`make install`), otherwise Docker.
 
 **This file.** Keep AGENTS.md short. Record the project's spirit, architecture, how to test, and durable non-obvious pitfalls — not one-off recipes. Update it when those facts change; do not grow it with one-off instructions.
 
