@@ -54,7 +54,7 @@
 .header a, #contacts a {
     text-decoration: none;
 
-    &:hover, &:focus-visible {
+    &:hover:not(.site-name), &:focus-visible {
         text-decoration: underline;
     }
 }
